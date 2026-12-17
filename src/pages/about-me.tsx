@@ -12,7 +12,7 @@ import { ReactComponent as MysqlIcon } from "images/svgs/tools/mysql.svg"
 export default function AboutMe() {
     return (
         <AboutTemplate>
-            <h1 className="title">Amani Mavu — Frontend Web Developer</h1>
+            <h1 className="title">Amani Mavu — Software Engineer</h1>
             <p>
                 I’m Amani Mavu, a self-taught software developer with a background in applied mathematics. My journey
                 into tech started from a love of problem-solving and curiosity about how things work. Today, I

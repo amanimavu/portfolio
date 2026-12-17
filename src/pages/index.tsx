@@ -33,7 +33,7 @@ export default function Index(props: PageProps) {
                     border: 0,
                 }}
             >
-                Amani Mavu — Frontend Web Developer & React Developer
+                Amani Mavu — Software engineer
             </h1>
             <div className="hero-wrapper dark-theme">
                 <StaticImage

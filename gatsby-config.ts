@@ -12,7 +12,7 @@ const config: GatsbyConfig = {
     }),
     siteMetadata: {
         title: `Amani Mavu | Web Developer & Tech Blogger`,
-        description: `Portfolio of Amani Mavu — Frontend Web Developer skilled in JavaScript, TypeScript, and React. Showcasing projects, problem-solving, and user-focused apps.`,
+        description: `Portfolio of Amani Mavu — Software engineer skilled in JavaScript, TypeScript, and React. Showcasing projects, problem-solving, and user-focused apps.`,
         image: `/amani_portfolio_site.png`,
         siteUrl: `https://amani-mavu.com`,
     },

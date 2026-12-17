@@ -324,6 +324,12 @@ button:disabled {
     grid-template-columns: 4fr 3fr;
 }
 
+@media screen and (min-width: 577px) {
+    #desktop-layout:has(#about-me) {
+        overflow: clip;
+    }
+}
+
 #about-me > *:first-child {
     text-align: center;
 }
@@ -1040,6 +1046,8 @@ mark {
     }
 
     #about-me {
+        height: auto;
+        min-height: var(--content-height);
         grid-template-columns: 1fr;
         margin-top: -2em;
     }
