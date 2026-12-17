@@ -80,6 +80,11 @@ html * {
     color: var(--primary-color);
 }
 
+::selection {
+    background-color: var(--accent);
+    color: var(--secondary-color);
+}
+
 code,
 code * {
     color: inherit;
