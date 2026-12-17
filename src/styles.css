@@ -249,6 +249,7 @@ button:disabled {
 #landing-page {
     min-height: var(--content-height);
     position: relative;
+    overflow: hidden;
     mask-image: var(--mask-url);
     mask-size: cover;
     mask-position: center;
@@ -274,6 +275,13 @@ button:disabled {
     left: 50%;
     width: clamp(320px, 90vw, 500px);
     transform: translateX(-50%) translateY(3%);
+}
+
+@media screen and (min-width: 577px) {
+    .hero-image {
+        width: min(500px, calc((var(--content-height) - 20px) * 0.8));
+        max-width: 90vw;
+    }
 }
 
 #about-me {
