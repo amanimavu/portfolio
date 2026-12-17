@@ -29,19 +29,33 @@
 }
 
 :root[data-theme="light"] .theme-toggle-icon-dark {
-    display: none;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+    pointer-events: none;
 }
 
 :root[data-theme="light"] .theme-toggle-icon-light {
-    display: initial;
+    opacity: 1;
+    transform: rotate(0) scale(1.167);
 }
 
 :root[data-theme="dark"] .theme-toggle-icon-dark {
-    display: initial;
+    opacity: 1;
+    transform: rotate(0) scale(1.167);
 }
 
 :root[data-theme="dark"] .theme-toggle-icon-light {
-    display: none;
+    opacity: 0;
+    transform: rotate(90deg) scale(0.6);
+    pointer-events: none;
+}
+
+.theme-toggle-icon-dark,
+.theme-toggle-icon-light {
+    display: block;
+    position: absolute;
+    inset: 0;
+    transition: opacity 240ms ease, transform 240ms ease;
 }
 
 :root[data-theme="light"] {
@@ -205,12 +219,25 @@ button:disabled {
     margin: 10px;
 }
 
-.socials-item * {
-    stroke: var(--primary-color);
+.socials-item {
+    display: inline-flex;
+    transform-origin: center;
+    transition: transform 180ms ease-out;
 }
 
-.socials-item:hover {
-    animation: grow-shrink 1s;
+.socials-item * {
+    stroke: var(--primary-color);
+    transition: stroke 180ms ease-out;
+}
+
+.socials-item:hover,
+.socials-item:focus-visible {
+    transform: translateY(-4px) scale(1.12);
+}
+
+.socials-item:hover *,
+.socials-item:focus-visible * {
+    stroke: var(--accent);
 }
 
 .socials-item:active * {
@@ -240,10 +267,12 @@ button:disabled {
 .sidebar > div:first-child button {
     background-color: transparent;
     border-color: transparent;
+    height: 28px;
+    position: relative;
+    width: 28px;
 }
 
 .sidebar > div:first-child button svg {
-    scale: 1.167;
     stroke: var(--primary-color);
 }
 
@@ -1101,13 +1130,16 @@ mark {
     }
 }
 
-@keyframes grow-shrink {
-    25%,
-    75% {
-        scale: 100%;
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle-icon-dark,
+    .theme-toggle-icon-light,
+    .socials-item,
+    .socials-item * {
+        transition: none;
     }
 
-    50% {
-        scale: 150%;
+    .socials-item:hover,
+    .socials-item:focus-visible {
+        transform: none;
     }
 }
